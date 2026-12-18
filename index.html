@@ -4,111 +4,291 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quiniela del Día</title>
+<title>Mister Frío | Refrigeración y Lavarropas</title>
+
 <style>
-*{box-sizing:border-box}
-body{
-font-family:Arial,sans-serif;
-background:#eef2f7;
-color:#172b40;
-margin:0;
-text-align:center;
+* {
+  box-sizing: border-box;
 }
-header{
-background:#123654;
-color:white;
-padding:25px 10px;
+
+body {
+  margin: 0;
+  background: #071b2d;
+  color: #eafaff;
+  font-family: Arial, sans-serif;
 }
-h1{margin:0;font-size:30px}
-main{max-width:900px;margin:auto;padding:15px}
-.cards{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:15px;
+
+header, main, footer {
+  max-width: 1100px;
+  margin: auto;
+  padding: 24px;
 }
-.card{
-background:white;
-padding:20px 10px;
-border-radius:20px;
-box-shadow:0 4px 15px #0001;
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
 }
-.ball{
-width:125px;
-height:125px;
-margin:20px auto;
-border-radius:50%;
-display:grid;
-place-items:center;
-font-size:35px;
-font-weight:bold;
-color:white;
-box-shadow:inset -8px -8px 20px #0003;
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #9eeeff;
 }
-.cordoba{background:#1976d2}
-.buenosaires{background:#27834d}
-.santafe{background:#b34529}
-a{color:#125caa;font-size:18px}
-p{line-height:1.6}
-footer{padding:25px;color:#526477}
-@media(max-width:650px){
-.cards{grid-template-columns:1fr}
+
+small {
+  color: #91c8dd;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #27617b;
+  border-radius: 28px;
+  padding: 65px 25px;
+  background: linear-gradient(120deg, #102c46, #071b2d);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 590px;
+}
+
+h1 {
+  font-size: clamp(40px, 7vw, 76px);
+  line-height: 1;
+  margin: 18px 0;
+}
+
+h2 {
+  font-size: 28px;
+}
+
+p {
+  line-height: 1.6;
+  color: #b8d6e5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.btn {
+  display: inline-block;
+  background: #9eeeff;
+  color: #082438;
+  font-weight: bold;
+  padding: 14px 20px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px #0005;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px #80eaff66;
+}
+
+.pipes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: .6;
+}
+
+.flow {
+  stroke-dasharray: 12 24;
+  animation: flow 2s linear infinite;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -72;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  padding: 24px;
+  border: 1px solid #28536a;
+  background: #102c42;
+  border-radius: 20px;
+  transition: transform .3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #9eeeff;
+}
+
+.card b {
+  font-size: 42px;
+  color: #8deaff;
+}
+
+.float {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  background: #25d366;
+  color: #073a27;
+  z-index: 3;
+  animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+footer {
+  padding-bottom: 90px;
+  text-align: center;
+}
+
+@media(prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>Quiniela del Día</h1>
-<p>Resultados de la Matutina</p>
+  <div class="logo">❄ MISTER FRÍO</div>
+  <small>Refrigeración y Lavarropas</small>
 </header>
 
 <main>
 
-<h2 id="fecha"></h2>
+<section class="hero">
 
-<p id="estado">
-Resultados todavía no disponibles.
+<svg class="pipes" viewBox="0 0 900 400"
+preserveAspectRatio="xMidYMid slice" fill="none">
+
+<g stroke="#387d9a" stroke-width="22">
+<path d="M900 50H700Q650 50 650 100V250Q650 300 700 300H900"/>
+<path d="M900 110H770Q720 110 720 160V200Q720 250 770 250H900"/>
+</g>
+
+<g class="flow" stroke="#a0f6ff"
+stroke-width="6" stroke-linecap="round">
+<path d="M900 50H700Q650 50 650 100V250Q650 300 700 300H900"/>
+<path d="M900 110H770Q720 110 720 160V200Q720 250 770 250H900"/>
+</g>
+
+</svg>
+
+<div class="hero-content">
+
+<small>REFRIGERACIÓN · LAVARROPAS</small>
+
+<h1>El frío tiene su lugar.</h1>
+
+<p>
+Encontrá soluciones para tus equipos.
+Consultá por repuestos, disponibilidad
+y asesoramiento.
 </p>
 
-<div class="cards">
+<a class="btn" href="https://wa.me/5493515722389">
+Consultar por WhatsApp
+</a>
 
-<section class="card">
-<h2>Córdoba</h2>
-<div class="ball cordoba" id="cordoba">----</div>
-<p id="lista-cordoba">Pendiente de actualización</p>
+</div>
 </section>
 
-<section class="card">
-<h2>Buenos Aires</h2>
-<div class="ball buenosaires" id="buenosaires">----</div>
-<p id="lista-buenosaires">Pendiente de actualización</p>
-</section>
+<h2>¿Qué estás buscando?</h2>
 
-<section class="card">
-<h2>Santa Fe</h2>
-<div class="ball santafe" id="santafe">----</div>
-<p id="lista-santafe">Pendiente de actualización</p>
-</section>
+<div class="grid">
+
+<article class="card">
+<b>❄</b>
+<h3>Refrigeración</h3>
+<p>Consultá por componentes y repuestos para refrigeración.</p>
+<a class="btn" href="https://wa.me/5493515722389?text=Hola,%20quisiera%20consultar%20por%20refrigeracion">
+Consultar
+</a>
+</article>
+
+<article class="card">
+<b>◉</b>
+<h3>Lavarropas</h3>
+<p>Consultá por repuestos para tu equipo.</p>
+<a class="btn" href="https://wa.me/5493515722389?text=Hola,%20quisiera%20consultar%20por%20repuestos%20de%20lavarropas">
+Consultar
+</a>
+</article>
+
+<article class="card">
+<b>↝</b>
+<h3>Insumos técnicos</h3>
+<p>Consultá por gases refrigerantes, cañerías y accesorios.</p>
+<a class="btn" href="https://wa.me/5493515722389?text=Hola,%20quisiera%20consultar%20por%20insumos%20tecnicos">
+Consultar
+</a>
+</article>
+
+</div>
+
+<h2>Opiniones y ubicación</h2>
+
+<div class="grid">
+
+<article class="card">
+<b>☆</b>
+<h3>Opiniones de clientes</h3>
+<p>Conocé las experiencias de nuestros clientes en Google Maps.</p>
+
+<a class="btn"
+href="https://www.google.com/maps/search/?api=1&query=Mister+Frio+Refrigeracion+y+Lavarropas+Cordoba">
+Ver reseñas
+</a>
+</article>
+
+<article class="card">
+<b>⌖</b>
+<h3>Encontranos en Córdoba</h3>
+<p>Consultá nuestra ubicación y horarios de atención.</p>
+
+<a class="btn"
+href="https://www.google.com/maps/search/?api=1&query=Mister+Frio+Refrigeracion+y+Lavarropas+Cordoba">
+Cómo llegar
+</a>
+</article>
 
 </div>
 
 </main>
 
 <footer>
-Consulta de resultados.<br>
-Sin publicidad ni apuestas.
+<h3>❄ MISTER FRÍO</h3>
+<p>Refrigeración y Lavarropas</p>
+<small>
+Demostración no oficial diseñada por FRANCO LAB.
+Productos y contacto sujetos a confirmación.
+</small>
 </footer>
 
-<script>
-document.getElementById("fecha").textContent =
-new Date().toLocaleDateString("es-AR",{
-weekday:"long",
-day:"numeric",
-month:"long",
-year:"numeric",
-timeZone:"America/Argentina/Cordoba"
-});
-</script>
+<a class="btn float" href="https://wa.me/5493515722389">
+WhatsApp ↗
+</a>
 
 </body>
 </html>
