@@ -1,169 +1,70 @@
- 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mister Frío | Refrigeración y Lavarropas</title>
-
+<title>Mister Frío | Refrigeración</title>
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#061625;color:white;font-family:Arial,sans-serif}
+header{padding:22px 5%;background:#092740;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:30px;font-weight:900;color:#8deaff}
+small{color:#b9d9e9}
+nav{display:flex;gap:20px}
+a{color:inherit;text-decoration:none}
+.entrada{height:480px;position:relative;overflow:hidden;background:#16384f}
+.local{position:absolute;inset:0;animation:entrar 4s ease-in-out forwards}
+@keyframes entrar{
+0%,15%{transform:scale(1)}
+100%{transform:scale(1.65)}
 }
-
-body {
-  margin: 0;
-  background: #071b2d;
-  color: #eafaff;
-  font-family: Arial, sans-serif;
+.cartel{position:absolute;top:5%;left:5%;width:90%;padding:22px;text-align:center;background:linear-gradient(120deg,#10396b,#0879b9);border:3px solid #83e5ff;border-radius:10px;font-size:clamp(25px,6vw,65px);font-weight:900;text-shadow:0 0 20px #83e5ff}
+.cartel small{display:block;font-size:14px;letter-spacing:2px}
+.interior{position:absolute;top:36%;left:12%;width:76%;height:64%;overflow:hidden;background:linear-gradient(#c9e3ec,#577d92);border:8px solid #263d4d}
+.estante{position:absolute;top:5%;width:28%;height:90%;border:5px solid #23465d;background:repeating-linear-gradient(to bottom,#a4c3d3 0px,#a4c3d3 38px,#173e58 38px,#173e58 45px)}
+.izq{left:0}
+.der{right:0}
+.cajas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px}
+.cajas span{height:36px;background:linear-gradient(#8deaff,#1769a4);border-radius:4px;box-shadow:2px 3px 5px #0005}
+.mostrador{position:absolute;bottom:12%;left:29%;width:42%;height:30%;display:grid;place-items:center;background:linear-gradient(#195c8a,#082f51);border-top:8px solid #c2eaff;font-weight:bold}
+.puerta{position:absolute;top:0;width:50%;height:100%;border:5px solid #335d75;background:linear-gradient(120deg,#d0f6ff66,#234e7066,#c0f0ff33)}
+.puerta-izq{left:0;animation:abrirIzq 2s .7s forwards}
+.puerta-der{right:0;animation:abrirDer 2s .7s forwards}
+@keyframes abrirIzq{to{transform:translateX(-100%)}}
+@keyframes abrirDer{to{transform:translateX(100%)}}
+.sombra{position:absolute;inset:0;background:linear-gradient(transparent,#061625)}
+.bienvenida{position:absolute;bottom:25px;left:5%;right:5%;text-align:center}
+h1{font-size:clamp(30px,5vw,55px);margin:10px 0}
+h2{font-size:29px}
+p{line-height:1.6;color:#b9d9e9}
+.btn{display:inline-block;border:0;border-radius:12px;background:#8deaff;color:#082438;padding:15px 22px;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 8px 20px #0005;transition:transform .2s}
+.btn:hover{transform:translateY(-5px)}
+.verde{background:#25d366;color:#06321c}
+main{max-width:1150px;margin:auto;padding:25px}
+section{scroll-margin-top:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{padding:25px;background:linear-gradient(135deg,#123853,#0b243a);border:1px solid #316783;border-radius:20px;transition:transform .25s}
+.card:hover{transform:translateY(-5px);border-color:#8deaff}
+.icono{font-size:45px;color:#8deaff}
+.presupuesto{margin-top:35px;padding:25px;border:1px solid #4b9ab9;border-radius:20px;background:#0c2940}
+label{display:block;margin:16px 0 7px;font-weight:bold}
+input,select,textarea{width:100%;padding:14px;background:#061b2d;border:1px solid #45758e;border-radius:10px;color:white;font-size:16px}
+textarea{min-height:110px}
+form button{margin-top:20px;width:100%}
+.whatsapp{position:fixed;bottom:20px;right:20px;z-index:10;animation:flotar 3s ease-in-out infinite}
+@keyframes flotar{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+footer{text-align:center;padding:30px 20px 100px;background:#04111e}
+@media(max-width:600px){
+.entrada{height:420px}
+main{padding:16px}
+nav{font-size:14px}
 }
-
-header, main, footer {
-  max-width: 1100px;
-  margin: auto;
-  padding: 24px;
-}
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
-
-.logo {
-  font-size: 25px;
-  font-weight: bold;
-  color: #9eeeff;
-}
-
-small {
-  color: #91c8dd;
-}
-
-.hero {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid #27617b;
-  border-radius: 28px;
-  padding: 65px 25px;
-  background: linear-gradient(120deg, #102c46, #071b2d);
-}
-
-.hero-content {
-  position: relative;
-  z-index: 1;
-  max-width: 590px;
-}
-
-h1 {
-  font-size: clamp(40px, 7vw, 76px);
-  line-height: 1;
-  margin: 18px 0;
-}
-
-h2 {
-  font-size: 28px;
-}
-
-p {
-  line-height: 1.6;
-  color: #b8d6e5;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.btn {
-  display: inline-block;
-  background: #9eeeff;
-  color: #082438;
-  font-weight: bold;
-  padding: 14px 20px;
-  border-radius: 14px;
-  box-shadow: 0 8px 24px #0005;
-  transition: transform .2s, box-shadow .2s;
-}
-
-.btn:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 25px #80eaff66;
-}
-
-.pipes {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: .6;
-}
-
-.flow {
-  stroke-dasharray: 12 24;
-  animation: flow 2s linear infinite;
-}
-
-@keyframes flow {
-  to {
-    stroke-dashoffset: -72;
-  }
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 14px;
-}
-
-.card {
-  padding: 24px;
-  border: 1px solid #28536a;
-  background: #102c42;
-  border-radius: 20px;
-  transition: transform .3s;
-}
-
-.card:hover {
-  transform: translateY(-5px);
-  border-color: #9eeeff;
-}
-
-.card b {
-  font-size: 42px;
-  color: #8deaff;
-}
-
-.float {
-  position: fixed;
-  bottom: 18px;
-  right: 18px;
-  background: #25d366;
-  color: #073a27;
-  z-index: 3;
-  animation: floating 3s ease-in-out infinite;
-}
-
-@keyframes floating {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-footer {
-  padding-bottom: 90px;
-  text-align: center;
-}
-
-@media(prefers-reduced-motion: reduce) {
-  * {
-    animation: none !important;
-    transition: none !important;
-  }
+@media(prefers-reduced-motion:reduce){
+*{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.puerta-izq{transform:translateX(-100%)}
+.puerta-der{transform:translateX(100%)}
 }
 </style>
 </head>
@@ -171,124 +72,219 @@ footer {
 <body>
 
 <header>
-  <div class="logo">❄ MISTER FRÍO</div>
-  <small>Refrigeración y Lavarropas</small>
+<div>
+<div class="logo">❄ MISTER FRÍO</div>
+<small>Refrigeración y Lavarropas</small>
+</div>
+<nav>
+<a href="#productos">Productos</a>
+<a href="#presupuesto">Presupuestos</a>
+<a href="#ubicacion">Ubicación</a>
+</nav>
 </header>
+
+<section class="entrada">
+
+<div class="local" aria-hidden="true">
+
+<div class="cartel">
+❄ MISTER FRÍO
+<small>REFRIGERACIÓN Y LAVARROPAS</small>
+</div>
+
+<div class="interior">
+
+<div class="estante izq">
+<div class="cajas">
+<span></span><span></span><span></span>
+<span></span><span></span><span></span>
+<span></span><span></span><span></span>
+<span></span><span></span><span></span>
+</div>
+</div>
+
+<div class="estante der">
+<div class="cajas">
+<span></span><span></span><span></span>
+<span></span><span></span><span></span>
+<span></span><span></span><span></span>
+<span></span><span></span><span></span>
+</div>
+</div>
+
+<div class="mostrador">❄ MISTER FRÍO</div>
+
+<div class="puerta puerta-izq"></div>
+<div class="puerta puerta-der"></div>
+
+</div>
+</div>
+
+<div class="sombra"></div>
+
+<div class="bienvenida">
+<h1>Bienvenido a Mister Frío</h1>
+<p>Todo para la refrigeración y tus equipos.</p>
+<a class="btn verde" href="#presupuesto">
+Solicitar presupuesto
+</a>
+</div>
+
+</section>
 
 <main>
 
-<section class="hero">
-
-<svg class="pipes" viewBox="0 0 900 400"
-preserveAspectRatio="xMidYMid slice" fill="none">
-
-<g stroke="#387d9a" stroke-width="22">
-<path d="M900 50H700Q650 50 650 100V250Q650 300 700 300H900"/>
-<path d="M900 110H770Q720 110 720 160V200Q720 250 770 250H900"/>
-</g>
-
-<g class="flow" stroke="#a0f6ff"
-stroke-width="6" stroke-linecap="round">
-<path d="M900 50H700Q650 50 650 100V250Q650 300 700 300H900"/>
-<path d="M900 110H770Q720 110 720 160V200Q720 250 770 250H900"/>
-</g>
-
-</svg>
-
-<div class="hero-content">
-
-<small>REFRIGERACIÓN · LAVARROPAS</small>
-
-<h1>El frío tiene su lugar.</h1>
-
-<p>
-Encontrá soluciones para tus equipos.
-Consultá por repuestos, disponibilidad
-y asesoramiento.
-</p>
-
-<a class="btn" href="https://wa.me/5493515722389">
-Consultar por WhatsApp
-</a>
-
-</div>
-</section>
+<section id="productos">
 
 <h2>¿Qué estás buscando?</h2>
 
 <div class="grid">
 
 <article class="card">
-<b>❄</b>
+<div class="icono">❄</div>
 <h3>Refrigeración</h3>
 <p>Consultá por componentes y repuestos para refrigeración.</p>
-<a class="btn" href="https://wa.me/5493515722389?text=Hola,%20quisiera%20consultar%20por%20refrigeracion">
+<button class="btn" onclick="elegir('Refrigeración')">
 Consultar
-</a>
+</button>
 </article>
 
 <article class="card">
-<b>◉</b>
+<div class="icono">◉</div>
 <h3>Lavarropas</h3>
-<p>Consultá por repuestos para tu equipo.</p>
-<a class="btn" href="https://wa.me/5493515722389?text=Hola,%20quisiera%20consultar%20por%20repuestos%20de%20lavarropas">
+<p>Consultá por repuestos para la marca y modelo de tu equipo.</p>
+<button class="btn" onclick="elegir('Lavarropas')">
 Consultar
-</a>
+</button>
 </article>
 
 <article class="card">
-<b>↝</b>
+<div class="icono">⚙</div>
 <h3>Insumos técnicos</h3>
-<p>Consultá por gases refrigerantes, cañerías y accesorios.</p>
-<a class="btn" href="https://wa.me/5493515722389?text=Hola,%20quisiera%20consultar%20por%20insumos%20tecnicos">
+<p>Consultá por herramientas, gases refrigerantes y accesorios.</p>
+<button class="btn" onclick="elegir('Insumos técnicos')">
 Consultar
-</a>
+</button>
 </article>
 
 </div>
+</section>
 
-<h2>Opiniones y ubicación</h2>
+<section class="presupuesto" id="presupuesto">
+
+<h2>Solicitá tu presupuesto</h2>
+
+<p>Contanos qué necesitás y consultá precio y disponibilidad por WhatsApp.</p>
+
+<form id="formulario">
+
+<label for="nombre">Tu nombre</label>
+<input id="nombre" placeholder="Nombre" required>
+
+<label for="categoria">Categoría</label>
+<select id="categoria">
+<option>Refrigeración</option>
+<option>Lavarropas</option>
+<option>Insumos técnicos</option>
+<option>Otros</option>
+</select>
+
+<label for="equipo">Marca y modelo</label>
+<input id="equipo" placeholder="Marca y modelo del equipo">
+
+<label for="consulta">¿Qué producto necesitás?</label>
+<textarea id="consulta" placeholder="Describí el producto o repuesto que buscás..." required></textarea>
+
+<button type="submit" class="btn verde">
+Enviar consulta por WhatsApp
+</button>
+
+</form>
+
+</section>
+
+<section id="ubicacion">
+
+<h2>Visitanos en Córdoba</h2>
 
 <div class="grid">
 
 <article class="card">
-<b>☆</b>
-<h3>Opiniones de clientes</h3>
-<p>Conocé las experiencias de nuestros clientes en Google Maps.</p>
+<div class="icono">📍</div>
+<h3>Cómo llegar</h3>
+<p>Encontrá la ubicación del comercio en Google Maps.</p>
 
 <a class="btn"
-href="https://www.google.com/maps/search/?api=1&query=Mister+Frio+Refrigeracion+y+Lavarropas+Cordoba">
-Ver reseñas
+href="https://www.google.com/maps/dir/?api=1&destination=-31.4618053,-64.2020004"
+target="_blank" rel="noopener">
+Cómo llegar
 </a>
+
 </article>
 
 <article class="card">
-<b>⌖</b>
-<h3>Encontranos en Córdoba</h3>
-<p>Consultá nuestra ubicación y horarios de atención.</p>
+<div class="icono">☆</div>
+<h3>Opiniones de clientes</h3>
+<p>Conocé las experiencias de otros clientes en Google.</p>
 
 <a class="btn"
-href="https://www.google.com/maps/search/?api=1&query=Mister+Frio+Refrigeracion+y+Lavarropas+Cordoba">
-Cómo llegar
+href="https://www.google.com/maps/search/?api=1&query=Mister+Frio+Refrigeracion+y+Lavarropas+Cordoba"
+target="_blank" rel="noopener">
+Ver reseñas
 </a>
+
 </article>
 
 </div>
+</section>
 
 </main>
 
 <footer>
-<h3>❄ MISTER FRÍO</h3>
+<h2>❄ MISTER FRÍO</h2>
 <p>Refrigeración y Lavarropas</p>
 <small>
 Demostración no oficial diseñada por FRANCO LAB.
-Productos y contacto sujetos a confirmación.
+<br>
+Fachada ilustrativa. Catálogo y contacto sujetos a confirmación.
 </small>
 </footer>
 
-<a class="btn float" href="https://wa.me/5493515722389">
+<a class="btn verde whatsapp"
+href="https://wa.me/5493515722389"
+target="_blank" rel="noopener">
 WhatsApp ↗
 </a>
+
+<script>
+
+function elegir(categoria){
+document.getElementById("categoria").value=categoria;
+document.getElementById("presupuesto").scrollIntoView({behavior:"smooth"});
+}
+
+document.getElementById("formulario").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+const nombre=document.getElementById("nombre").value;
+const categoria=document.getElementById("categoria").value;
+const equipo=document.getElementById("equipo").value;
+const consulta=document.getElementById("consulta").value;
+
+const mensaje=
+"Hola Mister Frío! Quisiera solicitar un presupuesto.\n\n"+
+"Nombre: "+nombre+"\n"+
+"Categoría: "+categoria+"\n"+
+"Marca y modelo: "+(equipo||"Sin especificar")+"\n"+
+"Consulta: "+consulta;
+
+window.location.href=
+"https://wa.me/5493515722389?text="+encodeURIComponent(mensaje);
+
+});
+
+</script>
 
 </body>
 </html>
